@@ -1,0 +1,768 @@
+.qaulium-cloud-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(71, 184, 174, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 86% 0%,
+      rgba(13, 129, 119, 0.14),
+      transparent 22%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(239, 242, 249, 0.96)
+    );
+}
+
+.qaulium-cloud-page {
+  flex: 1 0 auto;
+  min-height: max-content;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+}
+
+.cloud-rail {
+  min-height: max-content;
+  overflow: visible;
+  padding: 20px;
+  border-right: 1px solid rgba(181, 191, 198, 0.4);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+}
+
+.cloud-rail-section {
+  display: grid;
+  gap: 14px;
+}
+
+.cloud-rail-section + .cloud-rail-section {
+  margin-top: 22px;
+}
+
+.cloud-rail-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cloud-rail-heading h2,
+.cloud-card-header h2,
+.cloud-results-header h2,
+.cloud-card-header h3 {
+  font-size: 18px;
+  color: var(--brand-ink);
+}
+
+.cloud-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cloud-mini-button,
+.cloud-secondary-button,
+.cloud-primary-button,
+.cloud-file-button {
+  border: 1px solid rgba(13, 129, 119, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--brand-ink);
+  border-radius: 999px;
+  font-weight: 700;
+  height: 36px;
+  padding: 0 14px;
+}
+
+.cloud-primary-button {
+  width: 100%;
+  border: none;
+  background: linear-gradient(135deg, #143744, #0d8177);
+  color: #fff;
+  box-shadow: 0 18px 36px rgba(20, 55, 68, 0.22);
+}
+
+.cloud-primary-button:disabled,
+.cloud-secondary-button:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.cloud-template-list,
+.cloud-job-list,
+.cloud-main-stack,
+.cloud-content,
+.cloud-results-grid,
+.cloud-results-shell,
+.cloud-form-grid,
+.cloud-template-tags,
+.cloud-attachment-strip,
+.cloud-log-panel,
+.cloud-artifact-list,
+.cloud-insight-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cloud-template-card,
+.cloud-job-card,
+.cloud-editor-card,
+.cloud-config-card,
+.cloud-hero-card,
+.cloud-results-shell,
+.cloud-viz-card,
+.cloud-artifact-card {
+  border: 1px solid rgba(181, 191, 198, 0.35);
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 22px;
+  box-shadow: 0 22px 50px rgba(20, 55, 68, 0.08);
+}
+
+.cloud-template-card,
+.cloud-job-card,
+.cloud-artifact-card {
+  padding: 14px;
+  text-align: left;
+}
+
+.cloud-template-card:hover,
+.cloud-job-card:hover,
+.cloud-job-card.active {
+  border-color: rgba(13, 129, 119, 0.24);
+  transform: translateY(-1px);
+}
+
+.cloud-template-topline,
+.cloud-job-card-topline,
+.cloud-job-meta,
+.cloud-results-actions,
+.cloud-card-actions,
+.cloud-results-tabs,
+.cloud-results-metrics,
+.cloud-hero-metrics,
+.cloud-bar-row,
+.cloud-log-line,
+.cloud-attachment-pill,
+.cloud-insight-list div,
+.cloud-artifact-card,
+.cloud-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cloud-template-topline span,
+.cloud-template-topline strong,
+.cloud-job-card-topline span,
+.cloud-job-meta,
+.cloud-template-card p,
+.cloud-results-summary,
+.cloud-hero-copy,
+.cloud-empty-state,
+.cloud-attachment-empty,
+.cloud-artifact-card span,
+.cloud-insight-list span,
+.cloud-results-metrics span,
+.cloud-hero-metrics span {
+  color: var(--text-secondary);
+}
+
+.cloud-template-title,
+.cloud-job-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+.cloud-template-tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(13, 129, 119, 0.08);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cloud-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cloud-status-pill.queued {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.cloud-status-pill.running {
+  background: rgba(249, 115, 22, 0.12);
+  color: #c2410c;
+}
+
+.cloud-status-pill.success {
+  background: rgba(13, 129, 119, 0.12);
+  color: #0f766e;
+}
+
+.cloud-status-pill.failed {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+.cloud-job-progress-track,
+.cloud-bar-track {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.cloud-job-progress-track span,
+.cloud-bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #143744, #0d8177 70%, #47b8ae);
+}
+
+.cloud-content {
+  min-height: max-content;
+  overflow: visible;
+  padding: 20px;
+}
+
+.cloud-main-stack {
+  margin-bottom: 18px;
+}
+
+.cloud-hero-card,
+.cloud-editor-card,
+.cloud-config-card,
+.cloud-viz-card,
+.cloud-results-shell {
+  padding: 22px;
+}
+
+.cloud-hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+  gap: 18px;
+  background:
+    linear-gradient(135deg, rgba(20, 55, 68, 0.05), rgba(13, 129, 119, 0.08)),
+    rgba(255, 255, 255, 0.94);
+}
+
+.cloud-hero-card h1 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  line-height: 1.03;
+  max-width: 10ch;
+  color: var(--brand-ink);
+}
+
+.cloud-hero-copy {
+  max-width: 72ch;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.cloud-hero-metrics {
+  align-content: start;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.cloud-hero-metrics div,
+.cloud-results-metrics div,
+.cloud-insight-list div {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(181, 191, 198, 0.24);
+}
+
+.cloud-hero-metrics strong,
+.cloud-results-metrics strong,
+.cloud-insight-list strong {
+  color: var(--brand-ink);
+}
+
+.cloud-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+  gap: 18px;
+}
+
+.cloud-card-header.compact,
+.cloud-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.cloud-card-actions {
+  flex-wrap: wrap;
+}
+
+.cloud-inline-field,
+.cloud-form-grid label {
+  display: grid;
+  gap: 8px;
+}
+
+.cloud-inline-field span,
+.cloud-form-grid span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.cloud-inline-field input,
+.cloud-inline-field textarea,
+.cloud-form-grid input,
+.cloud-form-grid select {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(181, 191, 198, 0.36);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 14px;
+  color: var(--brand-ink);
+  font: inherit;
+}
+
+.cloud-notes-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.cloud-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cloud-field-span {
+  grid-column: 1 / -1;
+}
+
+.cloud-code-editor {
+  width: 100%;
+  min-height: 420px;
+  border-radius: 18px;
+  border: 1px solid rgba(181, 191, 198, 0.3);
+  background: #15202b;
+  color: #d8f3ee;
+  padding: 18px;
+  font: 500 13px/1.6 var(--font-mono);
+  resize: vertical;
+}
+
+.cloud-file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cloud-file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cloud-attachment-empty {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px dashed rgba(181, 191, 198, 0.46);
+  background: rgba(244, 247, 251, 0.82);
+}
+
+.cloud-attachment-pill {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(13, 129, 119, 0.06);
+  border: 1px solid rgba(13, 129, 119, 0.12);
+}
+
+.cloud-attachment-pill button,
+.cloud-artifact-card button {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cloud-results-shell.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloud-results-summary {
+  margin-top: 8px;
+}
+
+.cloud-results-metrics {
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.cloud-results-metrics div {
+  flex: 1 1 180px;
+}
+
+.cloud-results-tabs {
+  justify-content: flex-start;
+  margin-bottom: 18px;
+}
+
+.cloud-results-tabs button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(181, 191, 198, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.cloud-results-tabs button.active {
+  border-color: rgba(13, 129, 119, 0.18);
+  color: var(--accent);
+  background: rgba(13, 129, 119, 0.08);
+}
+
+.cloud-results-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+}
+
+.cloud-bar-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.cloud-bar-label,
+.cloud-bar-value,
+.cloud-log-line span,
+.cloud-artifact-card code {
+  font: 500 12px/1.5 var(--font-mono);
+}
+
+.cloud-log-panel {
+  padding: 16px;
+  border-radius: 18px;
+  background: #101a24;
+}
+
+.cloud-log-line {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  color: #d7e4f3;
+}
+
+.cloud-log-line span {
+  color: #7aa2c5;
+}
+
+.cloud-log-line code {
+  white-space: pre-wrap;
+  color: inherit;
+}
+
+.cloud-artifact-card {
+  align-items: flex-start;
+}
+
+.cloud-empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(244, 247, 251, 0.82);
+  border: 1px dashed rgba(181, 191, 198, 0.46);
+}
+
+.cloud-empty-state.large {
+  max-width: 520px;
+  text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .qaulium-cloud-page {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+
+  .cloud-workspace-grid,
+  .cloud-results-grid,
+  .cloud-hero-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .qaulium-cloud-page {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-rail {
+    border-right: none;
+    border-bottom: 1px solid rgba(181, 191, 198, 0.4);
+  }
+}
+
+@media (max-width: 720px) {
+  .cloud-content,
+  .cloud-rail {
+    padding: 14px;
+  }
+
+  .cloud-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-results-header,
+  .cloud-card-header,
+  .cloud-card-actions,
+  .cloud-results-actions,
+  .cloud-job-meta,
+  .cloud-job-card-topline,
+  .cloud-template-topline,
+  .cloud-hero-metrics,
+  .cloud-results-metrics {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+html[data-theme="dark"] .qaulium-cloud-shell {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(71, 184, 174, 0.12), transparent 28%),
+    radial-gradient(circle at 86% 0%, rgba(13, 129, 119, 0.1), transparent 22%),
+    linear-gradient(180deg, rgba(15, 21, 31, 0.98), rgba(18, 24, 35, 1));
+}
+
+html[data-theme="dark"] .cloud-rail {
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(18, 24, 35, 0.8);
+  backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .cloud-template-card,
+html[data-theme="dark"] .cloud-job-card,
+html[data-theme="dark"] .cloud-editor-card,
+html[data-theme="dark"] .cloud-config-card,
+html[data-theme="dark"] .cloud-hero-card,
+html[data-theme="dark"] .cloud-results-shell,
+html[data-theme="dark"] .cloud-viz-card,
+html[data-theme="dark"] .cloud-artifact-card {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(22, 31, 45, 0.9);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .cloud-hero-card {
+  background:
+    linear-gradient(135deg, rgba(31, 143, 133, 0.08), rgba(13, 129, 119, 0.08)),
+    rgba(22, 31, 45, 0.94);
+}
+
+html[data-theme="dark"] .cloud-rail-heading h2,
+html[data-theme="dark"] .cloud-card-header h2,
+html[data-theme="dark"] .cloud-results-header h2,
+html[data-theme="dark"] .cloud-card-header h3,
+html[data-theme="dark"] .cloud-template-title,
+html[data-theme="dark"] .cloud-job-title,
+html[data-theme="dark"] .cloud-hero-card h1,
+html[data-theme="dark"] .cloud-hero-metrics strong,
+html[data-theme="dark"] .cloud-results-metrics strong,
+html[data-theme="dark"] .cloud-insight-list strong {
+  color: #f3f7fc;
+}
+
+html[data-theme="dark"] .cloud-template-topline span,
+html[data-theme="dark"] .cloud-template-topline strong,
+html[data-theme="dark"] .cloud-job-card-topline span,
+html[data-theme="dark"] .cloud-job-meta,
+html[data-theme="dark"] .cloud-template-card p,
+html[data-theme="dark"] .cloud-results-summary,
+html[data-theme="dark"] .cloud-hero-copy,
+html[data-theme="dark"] .cloud-empty-state,
+html[data-theme="dark"] .cloud-attachment-empty,
+html[data-theme="dark"] .cloud-artifact-card span,
+html[data-theme="dark"] .cloud-insight-list span,
+html[data-theme="dark"] .cloud-results-metrics span,
+html[data-theme="dark"] .cloud-hero-metrics span,
+html[data-theme="dark"] .cloud-bar-label,
+html[data-theme="dark"] .cloud-bar-value {
+  color: #a8b7ca;
+}
+
+html[data-theme="dark"] .cloud-eyebrow {
+  color: #7ce0d4;
+}
+
+html[data-theme="dark"] .cloud-mini-button,
+html[data-theme="dark"] .cloud-secondary-button,
+html[data-theme="dark"] .cloud-file-button {
+  border: 1px solid rgba(95, 208, 196, 0.16);
+  background: rgba(22, 31, 45, 0.96);
+  color: #e6f2ff;
+}
+
+html[data-theme="dark"] .cloud-mini-button:hover,
+html[data-theme="dark"] .cloud-secondary-button:hover,
+html[data-theme="dark"] .cloud-file-button:hover {
+  background: rgba(28, 39, 56, 0.98);
+  border-color: rgba(95, 208, 196, 0.24);
+}
+
+html[data-theme="dark"] .cloud-primary-button {
+  background: linear-gradient(135deg, #1f8f85, #136962);
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .cloud-primary-button:disabled,
+html[data-theme="dark"] .cloud-secondary-button:disabled {
+  opacity: 0.56;
+}
+
+html[data-theme="dark"] .cloud-template-card:hover,
+html[data-theme="dark"] .cloud-job-card:hover,
+html[data-theme="dark"] .cloud-job-card.active {
+  border-color: rgba(95, 208, 196, 0.24);
+}
+
+html[data-theme="dark"] .cloud-template-tags span {
+  background: rgba(95, 208, 196, 0.12);
+  color: #9ff0e5;
+}
+
+html[data-theme="dark"] .cloud-status-pill.queued {
+  background: rgba(59, 130, 246, 0.18);
+  color: #9cc4ff;
+}
+
+html[data-theme="dark"] .cloud-status-pill.running {
+  background: rgba(249, 115, 22, 0.18);
+  color: #ffcf9b;
+}
+
+html[data-theme="dark"] .cloud-status-pill.success {
+  background: rgba(31, 143, 133, 0.18);
+  color: #9ff0e5;
+}
+
+html[data-theme="dark"] .cloud-status-pill.failed {
+  background: rgba(220, 38, 38, 0.18);
+  color: #ffb4b4;
+}
+
+html[data-theme="dark"] .cloud-job-progress-track,
+html[data-theme="dark"] .cloud-bar-track {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+html[data-theme="dark"] .cloud-content {
+  overflow: visible;
+}
+
+html[data-theme="dark"] .cloud-hero-metrics div,
+html[data-theme="dark"] .cloud-results-metrics div,
+html[data-theme="dark"] .cloud-insight-list div {
+  background: rgba(18, 24, 35, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+html[data-theme="dark"] .cloud-inline-field span,
+html[data-theme="dark"] .cloud-form-grid span {
+  color: #a8b7ca;
+}
+
+html[data-theme="dark"] .cloud-inline-field input,
+html[data-theme="dark"] .cloud-inline-field textarea,
+html[data-theme="dark"] .cloud-form-grid input,
+html[data-theme="dark"] .cloud-form-grid select {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(18, 24, 35, 0.96);
+  color: #f3f7fc;
+}
+
+html[data-theme="dark"] .cloud-code-editor {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: #0f1724;
+  color: #d8f3ee;
+}
+
+html[data-theme="dark"] .cloud-attachment-empty {
+  border: 1px dashed rgba(148, 163, 184, 0.24);
+  background: rgba(18, 24, 35, 0.72);
+  color: #a8b7ca;
+}
+
+html[data-theme="dark"] .cloud-attachment-pill {
+  background: rgba(31, 143, 133, 0.08);
+  border: 1px solid rgba(95, 208, 196, 0.12);
+}
+
+html[data-theme="dark"] .cloud-attachment-pill button,
+html[data-theme="dark"] .cloud-artifact-card button {
+  color: #9ff0e5;
+}
+
+html[data-theme="dark"] .cloud-results-shell.empty {
+  background: rgba(22, 31, 45, 0.88);
+}
+
+html[data-theme="dark"] .cloud-results-tabs button {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(18, 24, 35, 0.92);
+  color: #c8d5e6;
+}
+
+html[data-theme="dark"] .cloud-results-tabs button.active {
+  border-color: rgba(95, 208, 196, 0.18);
+  color: #9ff0e5;
+  background: rgba(95, 208, 196, 0.1);
+}
+
+html[data-theme="dark"] .cloud-log-panel {
+  background: #0b1220;
+}
+
+html[data-theme="dark"] .cloud-log-line {
+  color: #d7e4f3;
+}
+
+html[data-theme="dark"] .cloud-log-line span {
+  color: #7aa2c5;
+}
+
+html[data-theme="dark"] .cloud-empty-state {
+  background: rgba(18, 24, 35, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+html[data-theme="dark"] .cloud-artifact-card code {
+  color: #cfe3ff;
+}
